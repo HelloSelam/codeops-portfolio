@@ -279,3 +279,132 @@ a {
     gap: 20px;
   }
 }
+
+.events-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 70px 24px 90px;
+}
+
+.page-heading {
+  margin-bottom: 35px;
+}
+
+.page-heading h1 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.page-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.events-controls {
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.search-input,
+.filter-bar input,
+.filter-bar select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+.search-input:focus,
+.filter-bar input:focus,
+.filter-bar select:focus {
+  border-color: var(--primary);
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.results-count {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.empty-state {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.pagination button {
+  padding: 11px 18px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.pagination button:disabled {
+  background: #c9c9d5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .filter-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .events-page {
+    padding: 45px 18px 65px;
+  }
+
+  .page-heading h1 {
+    font-size: 30px;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    gap: 12px;
+  }
+}
