@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #5145cd;
+  --primary-dark: #3e35a5;
+  --background: #f8f9fc;
+  --text: #202338;
+  --muted: #777b8e;
+  --white: #ffffff;
+  --border: #e8e9f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-container nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-container nav a:hover {
+  color: var(--primary);
+}
+
+.nav-button,
+.primary-button {
+  background: var(--primary);
+  color: white !important;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+  background: var(--primary-dark);
+}
+
+.hero {
+  background: linear-gradient(120deg, #25235d, #5145cd);
+  color: white;
+  padding: 105px 24px;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero-label,
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c9c3ff;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.15;
+  margin: 22px 0;
+  max-width: 700px;
+}
+
+.hero p {
+  max-width: 560px;
+  line-height: 1.8;
+  color: #e0defb;
+  margin-bottom: 35px;
+}
+
+.primary-button {
+  display: inline-block;
+}
+
+.upcoming-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 80px 24px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.section-label {
+  color: var(--primary);
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin: 12px 0 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.view-all {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.event-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px;
+  transition: transform 0.2s;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+}
+
+.event-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.category-badge {
+  background: #eeecff;
+  color: var(--primary);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.published,
+.unpublished {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.published {
+  color: #15803d;
+}
+
+.unpublished {
+  color: #b45309;
+}
+
+.event-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.event-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 70px;
+}
+
+.event-info {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  display: grid;
+  gap: 12px;
+}
+
+.details-button {
+  display: block;
+  margin-top: 22px;
+  padding: 12px;
+  text-align: center;
+  background: #f0efff;
+  color: var(--primary);
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.details-button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.status-message,
+.error-message {
+  padding: 25px;
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+}
+
+.error-message {
+  color: #dc2626;
+}
+
+.footer {
+  background: #20213b;
+  color: #c9c9d5;
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-container nav {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 75px 24px;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
