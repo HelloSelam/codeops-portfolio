@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus Events Frontend
 
-## Getting Started
+A responsive event management application built with Next.js and TypeScript. It connects to a NestJS REST API to help users discover campus events, explore event sessions, and create new events.
 
-First, run the development server:
+## Features
+
+- Home dashboard displaying upcoming events.
+- Browse all campus events.
+- Filter events by category, location, and publication status.
+- Search events by title.
+- Sort events by date and title.
+- Paginated event listings.
+- View event details and associated sessions.
+- View individual session details.
+- Create new events through a form.
+- Responsive layout for mobile and desktop devices.
+- Loading, error, and empty states.
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- CSS
+- Native Fetch API
+- NestJS REST API
+
+## Project Setup
+
+### 1. Install dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file in the project root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/api
+```
 
-## Learn More
+### 3. Start the backend
 
-To learn more about Next.js, take a look at the following resources:
+Start the Campus Events NestJS API on port 3000.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ensure CORS allows requests from `http://localhost:3001`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Start the frontend
 
-## Deploy on Vercel
+```bash
+npm run dev -- -p 3001
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+http://localhost:3001
+
+## API Integration
+
+The frontend communicates with the NestJS backend using the native Fetch API.
+
+Endpoints used:
+
+- `GET /api/events`
+- `GET /api/events/upcoming`
+- `GET /api/events/:id`
+- `GET /api/events/:id/sessions`
+- `GET /api/events/:id/sessions/:sessionId`
+- `POST /api/events`
+
+Event filtering, sorting, and pagination are handled through backend query parameters. Title search is performed on the frontend using the fetched events.
+
+## Environment
+
+The backend must be running before using the frontend features that require API data.
