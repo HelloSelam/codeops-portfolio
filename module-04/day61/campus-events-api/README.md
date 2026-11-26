@@ -61,7 +61,7 @@ Make sure you have installed:
 Clone the repository:
 
 ```bash
-git clone https://github.com/HelloSelam/codeops-portfolio/tree/master/module-04/day59/campus-events-api 
+git clone https://github.com/HelloSelam/codeops-portfolio/tree/master/module-04/day61/campus-events-api  
 ```
 
 Navigate into the project:
