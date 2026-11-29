@@ -7,7 +7,8 @@ import {
   Patch,
   Query,
   Req,
-  UseGuards, UseInterceptors,
+  UseGuards, 
+  UseInterceptors,
   ParseIntPipe 
 } from '@nestjs/common';
 
@@ -15,10 +16,9 @@ import { EventsService } from './events.service.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { FindEventsQueryDto } from './dto/find-events-query.dto.js';
 import { TimingInterceptor } from '../common/timing.interceptor.js';
-import { Roles } from '../common/decorators/roles.decorator.js';
+import { Roles, Role } from '../common/decorators/roles.decorator.js';
 import { EventOwnershipGuard } from './event-ownership.guard.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
-import { Role } from '../common/decorators/roles.decorator.js';
 import { UpdateSessionDto } from './dto/update-session.dto.js';
 
 @UseInterceptors(TimingInterceptor)
@@ -27,26 +27,39 @@ export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
   @Get()
-  findAll(@Query() query: FindEventsQueryDto) {
-    return this.eventsService.findAll(query);
+  findAll(
+    @Query() query: FindEventsQueryDto,
+    @Req() req: { user: { id: number; roles: Role[] } },
+  ) {
+    return this.eventsService.findAll(query, req.user);
   }
 
   @Get('upcoming')
-  findUpcoming() {
-    return this.eventsService.findUpcoming();
+  findUpcoming(
+    @Req() req: { user: { id: number; roles: Role[] } },
+  ) {
+    return this.eventsService.findUpcoming(req.user);
   }
 
   @Get(':id/sessions/:sessionId')
   findOneSession(
     @Param('id') id: string,
     @Param('sessionId') sessionId: string,
+    @Req() req: { user: { id: number; roles: Role[] } },
   ) {
-    return this.eventsService.findOneSession(id, sessionId);
+    return this.eventsService.findOneSession(
+      id,
+      sessionId,
+      req.user,
+    );
   }
 
   @Get(':id/sessions')
-  findSessions(@Param('id') id: string) {
-    return this.eventsService.findSessions(id);
+  findSessions(
+    @Param('id') id: string,
+    @Req() req: { user: { id: number; roles: Role[] } },
+  ) {
+    return this.eventsService.findSessions(id, req.user);
   }
 
   @Get('example')
@@ -60,8 +73,11 @@ export class EventsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.eventsService.findOne(id);
+  findOne(
+    @Param('id') id: string,
+    @Req() req: { user: { id: number; roles: Role[] } },
+  ) {
+    return this.eventsService.findOne(id, req.user);
   }
 
   @Post()

@@ -96,7 +96,19 @@ export class EventsService {
     },
   ];
 
-  findAll(query: FindEventsQueryDto): PaginatedEvents {
+  private checkEventVisibility(
+    event: Event,
+    user?: { id: number; roles: Role[] },
+  ): void {
+    if (user?.roles.includes('student') && !event.isPublished) {
+      throw new NotFoundException('Event not found');
+    }
+  }
+
+  findAll(
+    query: FindEventsQueryDto,
+    user?: { id: number; roles: Role[] },
+  ): PaginatedEvents {
     const {
       category,
       location,
@@ -108,7 +120,11 @@ export class EventsService {
     } = query;
 
     let result = this.events.filter((event) => {
+      const isVisible =
+        !user?.roles.includes('student') || event.isPublished;
+
       return (
+        isVisible &&
         (!category ||
           event.category.toLowerCase().includes(category.toLowerCase())) &&
         (!location ||
@@ -138,35 +154,48 @@ export class EventsService {
     };
   }
 
-  findUpcoming(): Event[] {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+  findUpcoming(user?: { id: number; roles: Role[] }): Event[] {
+    return this.events.filter((event) => {
+      const isUpcoming = new Date(event.eventDate) > new Date();
+      const isVisible =
+        !user?.roles.includes('student') || event.isPublished;
 
-    return this.events.filter(
-      (event) => new Date(event.eventDate) >= today,
-    );
+      return isUpcoming && isVisible;
+    });
   }
 
-  findOne(id: string): Event {
+  findOne(
+    id: string,
+    user?: { id: number; roles: Role[] },
+  ): Event {
     const event = this.events.find((event) => event.id === id);
 
     if (!event) {
       throw new NotFoundException('Event not found');
     }
 
+    this.checkEventVisibility(event, user);
+
     return event;
   }
 
-  findSessions(eventId: string): Session[] {
-    this.findOne(eventId);
+  findSessions(
+    eventId: string,
+    user?: { id: number; roles: Role[] },
+  ): Session[] {
+    this.findOne(eventId, user);
 
     return this.sessions.filter(
       (session) => session.eventId === eventId,
     );
   }
 
-  findOneSession(eventId: string, sessionId: string): Session {
-    this.findOne(eventId);
+  findOneSession(
+    eventId: string,
+    sessionId: string,
+    user?: { id: number; roles: Role[] },
+  ): Session {
+    this.findOne(eventId, user);
 
     const session = this.sessions.find(
       (session) =>
