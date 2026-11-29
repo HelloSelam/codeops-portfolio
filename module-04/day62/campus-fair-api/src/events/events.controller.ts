@@ -19,6 +19,7 @@ import { Roles } from '../common/decorators/roles.decorator.js';
 import { EventOwnershipGuard } from './event-ownership.guard.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
 import { Role } from '../common/decorators/roles.decorator.js';
+import { UpdateSessionDto } from './dto/update-session.dto.js';
 
 @UseInterceptors(TimingInterceptor)
 @Controller('events')
@@ -64,6 +65,7 @@ export class EventsController {
   }
 
   @Post()
+  @Roles('admin', 'organizer')
   create(
     @Body() body: CreateEventDto,
     @Req() req: { user: { id: number } },
@@ -80,5 +82,22 @@ export class EventsController {
     @Req() req: { user: { id: number; roles: Role[] } },
   ) {
     return this.eventsService.update(id, body, req.user);
+  }
+
+  @Patch(':id/sessions/:sessionId')
+  @Roles('admin', 'organizer')
+  @UseGuards(EventOwnershipGuard)
+  updateSession(
+    @Param('id') eventId: string,
+    @Param('sessionId') sessionId: string,
+    @Body() body: UpdateSessionDto,
+    @Req() req: { user: { id: number; roles: Role[] } },
+  ) {
+    return this.eventsService.updateSession(
+      eventId,
+      sessionId,
+      body,
+      req.user,
+    );
   }
 }

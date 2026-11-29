@@ -4,6 +4,7 @@ import { UpdateEventDto } from './dto/update-event.dto.js';
 import { FindEventsQueryDto } from './dto/find-events-query.dto.js';
 import { Event, Session, PaginatedEvents } from './events.types.js';
 import { Role } from '../common/decorators/roles.decorator.js';
+import { UpdateSessionDto } from './dto/update-session.dto.js';
 
 @Injectable()
 export class EventsService {
@@ -221,5 +222,39 @@ export class EventsService {
     Object.assign(event, data);
 
     return event;
+  }
+
+  updateSession(
+    eventId: string,
+    sessionId: string,
+    data: UpdateSessionDto,
+    user: { id: number; roles: Role[] },
+  ): Session {
+    const event = this.findOne(eventId);
+    const session = this.findOneSession(eventId, sessionId);
+
+    if (user.roles.includes('admin')) {
+      Object.assign(session, data);
+      return session;
+    }
+
+    if (user.roles.includes('student')) {
+      throw new ForbiddenException('You cannot update sessions');
+    }
+
+    if (
+      user.roles.includes('organizer') &&
+      event.organizerId !== user.id
+    ) {
+      throw new NotFoundException('Event not found');
+    }
+
+    if (!user.roles.includes('organizer')) {
+      throw new ForbiddenException('You cannot update sessions');
+    }
+
+    Object.assign(session, data);
+
+    return session;
   }
 }
