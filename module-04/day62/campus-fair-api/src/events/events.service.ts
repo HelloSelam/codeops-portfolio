@@ -1,8 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
 import { FindEventsQueryDto } from './dto/find-events-query.dto.js';
 import { Event, Session, PaginatedEvents } from './events.types.js';
+import { Role } from '../common/decorators/roles.decorator.js';
 
 @Injectable()
 export class EventsService {
@@ -193,13 +194,28 @@ export class EventsService {
   update(
     id: string,
     data: UpdateEventDto,
-    userId: number,
-    role: string,
+    user: { id: number; roles: Role[] },
   ): Event {
     const event = this.findOne(id);
 
-    if (role !== 'admin' && event.organizerId !== userId) {
+    if (user.roles.includes('admin')) {
+      Object.assign(event, data);
+      return event;
+    }
+
+    if (user.roles.includes('student')) {
+      throw new ForbiddenException('You cannot update events');
+    }
+
+    if (
+      user.roles.includes('organizer') &&
+      event.organizerId !== user.id
+    ) {
       throw new NotFoundException('Event not found');
+    }
+
+    if (!user.roles.includes('organizer')) {
+      throw new ForbiddenException('You cannot update events');
     }
 
     Object.assign(event, data);
