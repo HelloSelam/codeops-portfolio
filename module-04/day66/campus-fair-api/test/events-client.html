@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Events WebSocket Client</title>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>Campus Events WebSocket Client</h2>
+
+  <input id="token" placeholder="Paste access token" size="60">
+  <button onclick="connectSocket()">Connect</button>
+
+  <br><br>
+
+  <input id="eventId" placeholder="Event ID">
+  <button onclick="watchEvent()">Watch Event</button>
+  <button onclick="unwatchEvent()">Unwatch Event</button>
+
+  <h3>Connection Status</h3>
+  <div id="status">Disconnected</div>
+
+  <h3>Messages</h3>
+  <pre id="messages"></pre>
+
+  <script>
+    let socket;
+    const watchedEvents = new Set();
+
+    function log(message) {
+      document.getElementById('messages').textContent +=
+        JSON.stringify(message, null, 2) + '\n\n';
+    }
+
+    function connectSocket() {
+      const token = document.getElementById('token').value.trim();
+
+      if (!token) {
+        log('Please enter an access token.');
+        return;
+      }
+
+      if (socket) {
+        socket.disconnect();
+      }
+
+      socket = io('http://localhost:3000/events', {
+        auth: { token },
+        reconnection: true,
+      });
+
+      socket.on('connect', () => {
+        document.getElementById('status').textContent = 'Connected';
+
+        log('Connected: ' + socket.id);
+
+        for (const eventId of watchedEvents) {
+          subscribeToEvent(eventId);
+        }
+      });
+
+      socket.on('disconnect', (reason) => {
+        document.getElementById('status').textContent = 'Disconnected';
+        log('Disconnected: ' + reason);
+      });
+
+      socket.on('connect_error', (error) => {
+        log('Connection error: ' + error.message);
+      });
+
+      socket.on('eventUpdated', (event) => {
+        log({ type: 'eventUpdated', event });
+      });
+
+      socket.on('sessionUpdated', (session) => {
+        log({ type: 'sessionUpdated', session });
+      });
+    }
+
+    function subscribeToEvent(eventId) {
+      socket.emit('watchEvent', { eventId }, (response) => {
+        log({ type: 'watchEvent', response });
+
+        if (response?.joined) {
+          watchedEvents.add(eventId);
+        }
+      });
+    }
+
+    function watchEvent() {
+      if (!socket?.connected) {
+        log('Connect first.');
+        return;
+      }
+
+      const eventId = document.getElementById('eventId').value.trim();
+
+      if (!eventId) {
+        log('Enter an event ID.');
+        return;
+      }
+
+      subscribeToEvent(eventId);
+    }
+
+    function unwatchEvent() {
+      const eventId = document.getElementById('eventId').value.trim();
+
+      if (!socket?.connected || !eventId) {
+        return;
+      }
+
+      socket.emit('unwatchEvent', { eventId }, (response) => {
+        log({ type: 'unwatchEvent', response });
+        watchedEvents.delete(eventId);
+      });
+    }
+  </script>
+</body>
+</html>
