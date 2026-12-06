@@ -10,6 +10,7 @@ import { UsersService } from '../users/users.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { User } from '../users/interfaces/user.interface.js';
+import { MailService } from '../mail/mail.service.js';
 
 @Injectable()
 export class AuthService {
@@ -17,6 +18,7 @@ export class AuthService {
     private readonly users: UsersService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
+    private readonly mailService: MailService,
   ) {}
 
   async register(dto: RegisterDto) {
@@ -36,6 +38,10 @@ export class AuthService {
       roles: ['student'],
       refreshHash: null,
     });
+
+    const name = email.split('@')[0].replace(/[._-]/g, ' ');
+
+    await this.mailService.sendWelcomeEmail(user.email, name);
 
     return {
       id: user.id,
