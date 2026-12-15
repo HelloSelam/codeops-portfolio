@@ -40,4 +40,12 @@ export class UsersService {
   findAll(): User[] {
     return this.users;
   }
+
+  updateProfile(id: string, fullName: string): User {
+    const user = this.findById(id);
+
+    user.fullName = fullName;
+
+    return user;
+  }
 }

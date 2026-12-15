@@ -8,6 +8,7 @@ import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { RolesGuard } from './guards/roles.guard.js';
 
 
 @Module({
@@ -32,9 +33,14 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
     AuthService, 
     JwtStrategy, 
     JwtAuthGuard,
+    RolesGuard,
     {
-    provide: APP_GUARD,
-    useExisting: JwtAuthGuard,
+      provide: APP_GUARD,
+      useExisting: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useExisting: RolesGuard,
     },
   ],
   exports: [AuthService, JwtModule, JwtAuthGuard],
