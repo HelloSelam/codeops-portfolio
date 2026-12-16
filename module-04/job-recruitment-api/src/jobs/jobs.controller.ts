@@ -28,6 +28,14 @@ export class JobsController {
     return this.jobsService.findAllPublished();
   }
 
+  @Roles(UserRole.RECRUITER)
+  @Get('my')
+  findMyJobs(@Req() request: AuthenticatedRequest) {
+    return this.jobsService.findByRecruiter(
+      request.user.userId,
+    );
+  }
+
   @Public()
   @Get(':id')
   findOne(@Param('id') id: string) {
@@ -42,14 +50,6 @@ export class JobsController {
   ) {
     return this.jobsService.create(
       createJobDto,
-      request.user.userId,
-    );
-  }
-
-  @Roles(UserRole.RECRUITER)
-  @Get('my')
-  findMyJobs(@Req() request: AuthenticatedRequest) {
-    return this.jobsService.findByRecruiter(
       request.user.userId,
     );
   }

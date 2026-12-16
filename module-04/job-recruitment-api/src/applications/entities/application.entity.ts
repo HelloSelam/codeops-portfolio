@@ -10,7 +10,7 @@ export interface Application {
   id: string;
   jobId: string;
   userId: string;
-  resumeUrl?: string;
+  resumeId?: string;
   status: ApplicationStatus;
   appliedAt: Date;
   updatedAt: Date;

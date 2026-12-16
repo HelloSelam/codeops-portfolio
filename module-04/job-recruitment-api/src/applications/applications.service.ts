@@ -13,6 +13,7 @@ import {
   ApplicationStatus,
 } from './entities/application.entity.js';
 import { JobStatus } from '../jobs/entities/job.entity.js';
+import { UploadsService } from '../uploads/uploads.service.js';
 
 @Injectable()
 export class ApplicationsService {
@@ -20,6 +21,7 @@ export class ApplicationsService {
 
   constructor(
     private readonly jobsService: JobsService,
+    private readonly uploadsService: UploadsService,
   ) {}
 
   apply(
@@ -33,6 +35,13 @@ export class ApplicationsService {
     if (job.status !== JobStatus.PUBLISHED) {
       throw new ForbiddenException(
         'You can only apply for published jobs',
+      );
+    }
+
+    if (applyToJobDto.resumeId) {
+      this.uploadsService.findOwnedFile(
+        applyToJobDto.resumeId,
+        userId,
       );
     }
 
@@ -52,7 +61,7 @@ export class ApplicationsService {
       id: randomUUID(),
       jobId: job.id,
       userId,
-      resumeUrl: applyToJobDto.resumeUrl,
+      resumeId: applyToJobDto.resumeId,
       status: ApplicationStatus.PENDING,
       appliedAt: new Date(),
       updatedAt: new Date(),
