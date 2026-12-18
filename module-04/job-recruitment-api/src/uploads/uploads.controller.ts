@@ -9,6 +9,7 @@ import {
   UploadedFile,
   UseInterceptors,
   StreamableFile,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -111,7 +112,7 @@ export class UploadsController {
 
   @Get(':id/download')
   async download(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Req() request: AuthenticatedRequest,
     @Res({ passthrough: true }) response: Response,
   ) {

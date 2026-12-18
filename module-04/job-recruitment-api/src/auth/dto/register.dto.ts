@@ -4,6 +4,7 @@ import {
   IsOptional,
   IsString,
   MinLength,
+  IsIn,
 } from 'class-validator';
 import { UserRole } from '../../users/entities/user.entity.js';
 
@@ -20,6 +21,7 @@ export class RegisterDto {
   password: string;
 
   @IsOptional()
-  @IsEnum([UserRole.JOB_SEEKER, UserRole.RECRUITER])
-  role?: UserRole.JOB_SEEKER | UserRole.RECRUITER;
+  @IsOptional()
+  @IsIn([UserRole.JOB_SEEKER, UserRole.RECRUITER])
+  role?: UserRole;
 }

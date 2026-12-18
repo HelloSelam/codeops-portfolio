@@ -4,6 +4,7 @@ import {
   Patch,
   Param,
   Req,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { NotificationsService } from './notifications.service.js';
 import type { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.js';
@@ -23,7 +24,7 @@ export class NotificationsController {
 
   @Patch(':id/read')
   markAsRead(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Req() request: AuthenticatedRequest,
   ) {
     return this.notificationsService.markAsRead(

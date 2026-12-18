@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
   Req,
+  ParseUUIDPipe, 
 } from '@nestjs/common';
 import { CompaniesService } from './companies.service.js';
 import { CreateCompanyDto } from './dto/create-company.dto.js';
@@ -41,13 +42,13 @@ export class CompaniesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.companiesService.findOne(id);
   }
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Body() updateCompanyDto: UpdateCompanyDto,
     @Req() request: AuthenticatedRequest,
   ) {
@@ -60,7 +61,7 @@ export class CompaniesController {
 
   @Delete(':id')
   remove(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Req() request: AuthenticatedRequest,
   ) {
     this.companiesService.remove(id, request.user.userId);

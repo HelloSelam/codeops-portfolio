@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
   Req,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { JobsService } from './jobs.service.js';
 import { CreateJobDto } from './dto/create-job.dto.js';
@@ -38,7 +39,7 @@ export class JobsController {
 
   @Public()
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.jobsService.findPublishedOne(id);
   }
 
@@ -57,7 +58,7 @@ export class JobsController {
   @Roles(UserRole.RECRUITER)
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Body() updateJobDto: UpdateJobDto,
     @Req() request: AuthenticatedRequest,
   ) {
@@ -71,7 +72,7 @@ export class JobsController {
   @Roles(UserRole.RECRUITER)
   @Delete(':id')
   remove(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Req() request: AuthenticatedRequest,
   ) {
     this.jobsService.remove(

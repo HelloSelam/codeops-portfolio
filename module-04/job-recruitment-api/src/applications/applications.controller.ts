@@ -6,6 +6,7 @@ import {
   Patch,
   Post,
   Req,
+  ParseUUIDPipe, 
 } from '@nestjs/common';
 import { ApplicationsService } from './applications.service.js';
 import { ApplyToJobDto } from './dto/apply-to-job.dto.js';
@@ -57,14 +58,14 @@ export class ApplicationsController {
   @Roles(UserRole.RECRUITER)
   @Patch(':id/status')
   updateStatus(
-    @Param('id') id: string,
-    @Body() updateStatusDto: UpdateApplicationStatusDto,
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() dto: UpdateApplicationStatusDto,
     @Req() request: AuthenticatedRequest,
   ) {
     return this.applicationsService.updateStatus(
       id,
+      dto.status,
       request.user.userId,
-      updateStatusDto,
     );
   }
 }
