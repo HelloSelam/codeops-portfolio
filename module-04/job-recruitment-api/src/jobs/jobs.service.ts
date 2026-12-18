@@ -77,6 +77,18 @@ export class JobsService {
     return job;
   }
 
+  findRecruiterJob(id: string, recruiterId: string) {
+    const job = this.findById(id);
+
+    if (job.recruiterId !== recruiterId) {
+      throw new ForbiddenException(
+        'You are not allowed to manage this job',
+      );
+    }
+
+    return job;
+  }
+
   update(
     id: string,
     recruiterId: string,

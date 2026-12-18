@@ -14,6 +14,9 @@ import {
 } from './entities/application.entity.js';
 import { JobStatus } from '../jobs/entities/job.entity.js';
 import { UploadsService } from '../uploads/uploads.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { MailService } from '../mail/mail.service.js';
+import { UsersService } from '../users/users.service.js';
 
 @Injectable()
 export class ApplicationsService {
@@ -22,6 +25,9 @@ export class ApplicationsService {
   constructor(
     private readonly jobsService: JobsService,
     private readonly uploadsService: UploadsService,
+    private readonly notificationsService: NotificationsService,
+    private readonly mailService: MailService,
+    private readonly usersService: UsersService,
   ) {}
 
   apply(
@@ -92,11 +98,11 @@ export class ApplicationsService {
     );
   }
 
-  updateStatus(
+  async updateStatus(
     id: string,
+    status: ApplicationStatus,
     recruiterId: string,
-    updateStatusDto: UpdateApplicationStatusDto,
-  ): Application {
+  ) {
     const application = this.applications.find(
       (item) => item.id === id,
     );
@@ -105,18 +111,31 @@ export class ApplicationsService {
       throw new NotFoundException('Application not found');
     }
 
-    const job = this.jobsService.findById(
+    this.jobsService.findRecruiterJob(
       application.jobId,
+      recruiterId,
     );
 
-    if (job.recruiterId !== recruiterId) {
-      throw new ForbiddenException(
-        'You cannot update this application',
-      );
-    }
-
-    application.status = updateStatusDto.status;
+    application.status = status;
     application.updatedAt = new Date();
+
+    const applicant = this.usersService.findById(
+      application.userId,
+    );
+
+    const message = `Your application status has been updated to ${status}.`;
+
+    this.notificationsService.create(
+      application.userId,
+      application.id,
+      message,
+    );
+
+    await this.mailService.sendApplicationStatusUpdate(
+      applicant.email,
+      application.id,
+      status,
+    );
 
     return application;
   }
