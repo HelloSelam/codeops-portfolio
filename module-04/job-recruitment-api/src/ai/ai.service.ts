@@ -2,11 +2,16 @@ import {
   Injectable,
   BadRequestException,
 } from '@nestjs/common';
-import pdfParse from 'pdf-parse';
+import { createRequire } from 'node:module';
 import mammoth from 'mammoth';
 import { extname } from 'path';
 import { UploadsService } from '../uploads/uploads.service.js';
 import { JobsService } from '../jobs/jobs.service.js';
+
+const require = createRequire(import.meta.url);
+const pdfParse = require('pdf-parse') as (
+  buffer: Buffer,
+) => Promise<{ text: string }>;
 
 @Injectable()
 export class AiService {
