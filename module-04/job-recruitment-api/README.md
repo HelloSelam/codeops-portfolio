@@ -1,132 +1,231 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Job Application & Recruitment Management API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A backend REST API built with **NestJS** and **TypeScript** that connects job seekers with recruiters. Recruiters can manage companies and job vacancies, while job seekers can browse published opportunities, upload CVs, and submit applications.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Project Overview
 
-## Description
+The Job Application & Recruitment Management API is designed to organize key recruitment activities in one system. It provides authentication, role-based access control, job and application management, CV handling, notifications, and administrative overview endpoints.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### User Roles
 
-## Project setup
+- **JOB_SEEKER** — browse published jobs, upload CVs, submit applications, view application progress, and access CV analysis features.
+- **RECRUITER** — create and manage company profiles, publish job vacancies, review applications, and update application statuses.
+- **ADMIN** — view platform-level statistics and oversee users, companies, jobs, and applications.
 
-```bash
-$ npm install
+Public registration is intended for job seekers and recruiters. Admin accounts should be created through a controlled development or administrative process, not public registration.
+
+## Main Features
+
+- User registration and login with password hashing.
+- JWT-based authentication and role-based authorization.
+- Company profile creation and management by recruiters.
+- Job vacancy creation, updating, publishing, and deletion.
+- Public access to published job vacancies.
+- Job application submission and application-status management.
+- CV uploads and file downloads.
+- Local, rule-based CV skill extraction and job matching.
+- In-app notifications and real-time notification delivery with Socket.IO.
+- Email notifications through Nodemailer and SMTP.
+- Admin dashboard and read-only overview endpoints.
+- Request validation, centralized exception handling, Helmet security headers, CORS configuration, and rate limiting.
+- Swagger API documentation.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Backend framework | NestJS |
+| Language | TypeScript |
+| Runtime | Node.js |
+| Authentication | Passport, JWT, bcrypt |
+| Validation | class-validator, class-transformer |
+| File uploads | Multer |
+| PDF processing | pdf-parse |
+| DOCX processing | Mammoth |
+| Real-time communication | Socket.IO |
+| Email | Nodemailer, SMTP |
+| API documentation | Swagger / OpenAPI |
+| Security | Helmet, @nestjs/throttler |
+| Data storage | In-memory arrays/repositories |
+
+## Project Structure
+
+The application is organized into feature modules. The main source folders include:
+
+```text
+src/
+├── auth/
+├── users/
+├── companies/
+├── jobs/
+├── applications/
+├── uploads/
+├── ai/
+├── notifications/
+├── mail/
+├── admin/
+├── common/
+├── app.module.ts
+└── main.ts
 ```
 
-## Compile and run the project
+- **Controllers** define HTTP routes and receive requests.
+- **Services** contain business logic.
+- **DTOs** define and validate incoming data.
+- **Entities/interfaces** describe the application's data structures.
+- **Guards and decorators** implement authentication and role-based access.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (use a version compatible with the project's NestJS dependencies).
+- npm.
+- Git.
+- Postman (recommended for API testing).
+
+### 1. Clone the repository
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone <https://github.com/HelloSelam/codeops-portfolio/tree/master/module-04/job-recruitment-api>
+cd job-recruitment-api
 ```
 
-## Run tests
+### 2. Install dependencies
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
+### 3. Configure environment variables
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Create a `.env` file in the project root. Use your own values:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+```env
+PORT=3000
+API_PREFIX=api
+NODE_ENV=development
+
+JWT_SECRET=replace-this-with-a-long-random-secret
+JWT_EXPIRES_IN=2h
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-google-app-password
+MAIL_FROM=your-email@gmail.com
+```
+
+For Gmail SMTP, `SMTP_PASS` should be a Google App Password when your account is configured to use one. Do not use or commit your normal account password.
+
+**Never commit `.env` or real credentials to GitHub.** The project should keep `.env` in `.gitignore`. Configure the SMTP values only if you want to test email delivery; other API features can be developed and tested independently of a working SMTP account.
+
+### 4. Run the application
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The API uses port `3000` by default unless `PORT` is changed.
 
-## Observability
+### 5. Open Swagger documentation
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+With the default configuration, open:
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
+```text
+http://localhost:3000/api/docs
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+Swagger provides an interactive view of the available API routes and request schemas.
 
-Or do it by hand:
+## API Route Overview
 
-```bash
-$ npm install @nestjs/observe
+All routes use the global `/api` prefix by default.
+
+| Feature | Method | Route | Access |
+|---|---|---|---|
+| Authentication | POST | `/api/auth/register` | Public |
+| Authentication | POST | `/api/auth/login` | Public |
+| Companies | POST | `/api/companies` | Recruiter |
+| Jobs | GET | `/api/jobs` | Public |
+| Jobs | GET | `/api/jobs/:id` | Public; published jobs |
+| Jobs | GET | `/api/jobs/my` | Recruiter |
+| Jobs | POST | `/api/jobs` | Recruiter |
+| Jobs | PATCH | `/api/jobs/:id` | Owning recruiter |
+| Jobs | DELETE | `/api/jobs/:id` | Owning recruiter |
+| Applications | POST | `/api/applications` | Job seeker |
+| Applications | GET | `/api/applications/my` | Job seeker |
+| Applications | GET | `/api/applications/job/:jobId` | Owning recruiter |
+| Applications | PATCH | `/api/applications/:id/status` | Owning recruiter |
+| CV uploads | POST | `/api/uploads/cv` | Job seeker |
+| CV uploads | GET | `/api/uploads/my` | Job seeker |
+| CV uploads | GET | `/api/uploads/:id/download` | Owning user |
+| Notifications | GET | `/api/notifications/my` | Authenticated user |
+| Notifications | PATCH | `/api/notifications/:id/read` | Owning user |
+| Admin | GET | `/api/admin/dashboard` | Admin |
+| Admin | GET | `/api/admin/users` | Admin |
+| Admin | GET | `/api/admin/companies` | Admin |
+| Admin | GET | `/api/admin/jobs` | Admin |
+| Admin | GET | `/api/admin/applications` | Admin |
+
+The AI module provides CV analysis and job-matching routes. Check the Swagger documentation for the exact route definitions and schemas in the current build. WebSocket notifications are delivered through the configured Socket.IO gateway.
+
+## Authentication
+
+After logging in, use the returned access token for protected endpoints:
+
+```text
+Authorization: Bearer <access-token>
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+In Postman, select **Authorization → Bearer Token** and provide the relevant user's token. Routes are protected by JWT authentication and role-based guards. Recruiters are also restricted to managing resources they own.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+## Data Storage and Important Limitations
 
-## Resources
+- This project currently uses in-memory data storage rather than an external database.
+- **Data stored in memory is lost when the application restarts.** Keep the server running while performing a multi-step demonstration or test.
+- Uploaded files are stored locally according to the upload configuration. File metadata is held in memory, so metadata may be lost after a restart.
+- CV analysis is local and rule-based: it extracts text and looks for skills/keywords. It does not call a paid external AI service or provide a human-level assessment.
+- Email delivery depends on valid SMTP configuration.
+- Real-time notifications require a Socket.IO-compatible client to connect to the gateway.
 
-Check out a few resources that may come in handy when working with NestJS:
+## Testing
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Postman can be used to test the REST API. A useful end-to-end workflow is:
 
-## Support
+1. Register and log in as a recruiter.
+2. Create a company.
+3. Create a job vacancy and publish it.
+4. Confirm that the published job appears in the public jobs list.
+5. Register and log in as a job seeker.
+6. Upload a CV and submit an application.
+7. Log in as the recruiter to review the application and update its status.
+8. Verify that a notification is created and, when configured, an email is sent.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Also test invalid credentials, missing tokens, incorrect roles, duplicate applications, invalid request data, and attempts to access another recruiter's resources.
 
-## Stay in touch
+## Security Notes
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+- Passwords are hashed before storage.
+- Protected routes require JWT authentication.
+- Role-based guards restrict access by user role.
+- Ownership checks prevent recruiters from managing another recruiter's resources.
+- DTO validation rejects invalid or unexpected request fields.
+- Helmet, CORS configuration, and rate limiting are enabled.
+- Keep secrets and uploaded CV files out of version control.
 
-## License
+## Future Improvements
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Replace in-memory repositories with a persistent database.
+- Add automated unit and end-to-end tests.
+- Improve file-content validation and production file storage.
+- Add pagination and filtering to larger listing endpoints.
+- Expand admin moderation and management capabilities.
+- Improve CV matching with more advanced, explainable scoring.
+
+## Author
+
+**Selamawit Yeruk**
+
+Project: Job Application & Recruitment Management API
