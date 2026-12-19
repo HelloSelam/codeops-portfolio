@@ -44,6 +44,10 @@ export class CompaniesService {
     return company;
   }
 
+  findAll() {
+    return this.companies;
+  }
+
   update(
     id: string,
     recruiterId: string,

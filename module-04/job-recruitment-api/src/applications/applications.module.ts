@@ -16,6 +16,7 @@ import { UsersModule } from '../users/users.module.js';
     UsersModule,
   ],
   controllers: [ApplicationsController],
-  providers: [ApplicationsService]
+  providers: [ApplicationsService],
+  exports: [ApplicationsService]
 })
 export class ApplicationsModule {}

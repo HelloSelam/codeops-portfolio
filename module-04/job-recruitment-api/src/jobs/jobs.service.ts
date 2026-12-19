@@ -88,6 +88,10 @@ export class JobsService {
 
     return job;
   }
+  
+  findAll() {
+    return this.jobs;
+  }
 
   update(
     id: string,

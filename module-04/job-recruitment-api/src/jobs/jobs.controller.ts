@@ -16,7 +16,9 @@ import type{ AuthenticatedRequest } from '../auth/interfaces/authenticated-reque
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { Public } from '../auth/decorators/public.decorator.js';
 import { UserRole } from '../users/entities/user.entity.js';
+import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiTags('Jobs')
 @Controller('jobs')
 export class JobsController {
   constructor(
@@ -24,11 +26,14 @@ export class JobsController {
   ) {}
 
   @Public()
+  @ApiOperation({ summary: 'View all published job vacancies' })
   @Get()
   findAllPublished() {
     return this.jobsService.findAllPublished();
   }
 
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'View my job vacancies' })
   @Roles(UserRole.RECRUITER)
   @Get('my')
   findMyJobs(@Req() request: AuthenticatedRequest) {
@@ -38,11 +43,14 @@ export class JobsController {
   }
 
   @Public()
+  @ApiOperation({ summary: 'View details of a published job vacancy' })
   @Get(':id')
   findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.jobsService.findPublishedOne(id);
   }
 
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Create a job vacancy' })
   @Roles(UserRole.RECRUITER)
   @Post()
   create(
@@ -55,6 +63,8 @@ export class JobsController {
     );
   }
 
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Update a job vacancy' })
   @Roles(UserRole.RECRUITER)
   @Patch(':id')
   update(
@@ -69,6 +79,8 @@ export class JobsController {
     );
   }
 
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Delete a job vacancy' })
   @Roles(UserRole.RECRUITER)
   @Delete(':id')
   remove(

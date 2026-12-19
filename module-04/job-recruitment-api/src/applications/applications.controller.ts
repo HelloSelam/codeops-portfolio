@@ -14,13 +14,17 @@ import { UpdateApplicationStatusDto } from './dto/update-application-status.dto.
 import type { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../users/entities/user.entity.js';
+import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 
+@ApiTags('Applications')
+@ApiBearerAuth()
 @Controller('applications')
 export class ApplicationsController {
   constructor(
     private readonly applicationsService: ApplicationsService,
   ) {}
 
+  @ApiOperation({ summary: 'Submit a job application.' })
   @Roles(UserRole.JOB_SEEKER)
   @Post()
   apply(
@@ -33,6 +37,7 @@ export class ApplicationsController {
     );
   }
 
+  @ApiOperation({ summary: 'View my applications.' })
   @Roles(UserRole.JOB_SEEKER)
   @Get('my')
   findMyApplications(
@@ -43,10 +48,11 @@ export class ApplicationsController {
     );
   }
 
+  @ApiOperation({ summary: "View applications for a recruiter's job." })
   @Roles(UserRole.RECRUITER)
   @Get('job/:jobId')
   findByJob(
-    @Param('jobId') jobId: string,
+    @Param('jobId', new ParseUUIDPipe()) jobId: string,
     @Req() request: AuthenticatedRequest,
   ) {
     return this.applicationsService.findByJob(
@@ -55,6 +61,7 @@ export class ApplicationsController {
     );
   }
 
+  @ApiOperation({ summary: 'Update an application status.' })
   @Roles(UserRole.RECRUITER)
   @Patch(':id/status')
   updateStatus(

@@ -98,6 +98,10 @@ export class ApplicationsService {
     );
   }
 
+  findAll() {
+    return this.applications;
+  }
+
   async updateStatus(
     id: string,
     status: ApplicationStatus,
