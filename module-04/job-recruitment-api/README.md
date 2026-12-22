@@ -87,7 +87,7 @@ src/
 ### 1. Clone the repository
 
 ```bash
-git clone <https://github.com/HelloSelam/codeops-portfolio/tree/master/module-04/job-recruitment-api>
+git clone https://github.com/HelloSelam/codeops-portfolio/tree/master/module-04/job-recruitment-api
 cd job-recruitment-api
 ```
 
@@ -204,6 +204,10 @@ Postman can be used to test the REST API. A useful end-to-end workflow is:
 8. Verify that a notification is created and, when configured, an email is sent.
 
 Also test invalid credentials, missing tokens, incorrect roles, duplicate applications, invalid request data, and attempts to access another recruiter's resources.
+
+## Testing Evidence
+
+Screenshots demonstrating the API functionality and successful Postman tests are available in the `screenshots/` directory.
 
 ## Security Notes
 
