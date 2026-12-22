@@ -1,6 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import nodemailer from 'nodemailer';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 @Injectable()
 export class MailService {
@@ -41,16 +47,28 @@ export class MailService {
         },
       });
 
+      const templatePath = join(
+        __dirname,
+        'templates',
+        'application-status-update.html',
+      );
+
+      const html = readFileSync(templatePath, 'utf8')
+        .replace('{{applicationId}}', applicationId)
+        .replace('{{status}}', status);
+
       await transporter.sendMail({
         from,
         to: email,
         subject: 'Your Application Status Has Changed',
-        text: `Your application ${applicationId} has been updated. New status: ${status}.`,
+        text: `Your application ${applicationId} has been updated. New status: ${status}.`, html,
       });
 
       this.logger.log(`Application update email sent to ${email}`);
     } catch (error) {
-      this.logger.error('Failed to send application status email');
+      this.logger.error('Failed to send application status email',
+      error instanceof Error ? error.stack : String(error),  
+      );
     }
   }
 }
